@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TagMango | Creators' platform to host workshops and launch courses.</title>
+<style>
+  :root{
+    --mango:#FF7A1A; --mango-dark:#E85D04; --ink:#1A1A2E; --ink-soft:#4A4A5C;
+    --cream:#FFF8F0; --line:#EFE6DA; --white:#FFFFFF; --green:#1FA971; --red:#E8483A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.5;-webkit-font-smoothing:antialiased;}
+  a{text-decoration:none;color:inherit;cursor:pointer;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+  .view{display:none;}
+  .view.active{display:block;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:100px;font-weight:700;font-size:15px;cursor:pointer;border:none;transition:transform .15s ease, box-shadow .15s ease;white-space:nowrap;}
+  .btn-primary{background:linear-gradient(135deg,#FF9A3D,var(--mango-dark));color:#fff;box-shadow:0 8px 20px rgba(232,93,4,.25);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(232,93,4,.34);}
+  .btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--line);}
+  .btn-outline:hover{border-color:var(--mango);color:var(--mango-dark);}
+  .btn-sm{padding:9px 18px;font-size:13px;}
+  .btn-danger{background:#FFE8E5;color:var(--red);}
+  .btn-block{width:100%;}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mango-dark);background:#FFF1E4;padding:6px 14px;border-radius:100px;margin-bottom:16px;}
+  h1,h2,h3{font-weight:800;letter-spacing:-.02em;}
+  section{padding:88px 0;}
+  @media(max-width:768px){section{padding:56px 0;}}
+  input,textarea,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--mango);}
+  label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--ink-soft);}
+  .field{margin-bottom:16px;}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;}
+  .logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:900;color:var(--ink);}
+  .logo .dot{color:var(--mango);}
+  .nav-links{display:flex;align-items:center;gap:28px;font-weight:600;font-size:15px;color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--mango-dark);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .user-chip{display:flex;align-items:center;gap:10px;background:var(--cream);padding:6px 14px 6px 6px;border-radius:100px;font-weight:700;font-size:14px;cursor:pointer;position:relative;}
+  .user-chip .avatar{width:30px;height:30px;border-radius:50%;background:var(--mango);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;}
+  .user-menu{position:absolute;top:110%;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.12);min-width:180px;padding:8px;display:none;z-index:70;}
+  .user-menu.open{display:block;}
+  .user-menu a{display:block;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600;}
+  .user-menu a:hover{background:var(--cream);}
+  @media(max-width:900px){.nav-links{display:none;}}
+
+  /* Hero + marketing (condensed, reused) */
+  .hero{padding:72px 0 40px;background:radial-gradient(60% 60% at 85% 10%, #FFE6CC 0%, rgba(255,230,204,0) 70%),radial-gradient(50% 50% at 5% 20%, #FFF1E4 0%, rgba(255,241,228,0) 70%);}
+  .hero-inner{text-align:center;max-width:820px;margin:0 auto;}
+  .hero h1{font-size:52px;line-height:1.1;margin-bottom:20px;}
+  .hero h1 .accent{color:var(--mango);}
+  .hero p{font-size:18px;color:var(--ink-soft);max-width:660px;margin:0 auto 32px;}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  @media(max-width:768px){.hero h1{font-size:34px;}.hero p{font-size:16px;}}
+  .hero-stats{display:flex;justify-content:center;gap:60px;margin-top:56px;flex-wrap:wrap;}
+  .stat{text-align:center;}
+  .stat .num{font-size:34px;font-weight:900;color:var(--mango-dark);}
+  .stat .label{font-size:13px;color:var(--ink-soft);font-weight:600;}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 48px;}
+  .sec-head h2{font-size:34px;}
+  .sec-head p{color:var(--ink-soft);font-size:16px;margin-top:12px;}
+  @media(max-width:768px){.sec-head h2{font-size:26px;}}
+
+  .grid-5{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media(max-width:900px){.grid-5{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.grid-5{grid-template-columns:1fr;}}
+  .feat-card{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:28px;transition:transform .2s ease;}
+  .feat-card:hover{transform:translateY(-5px);}
+  .feat-card .ico{width:48px;height:48px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:22px;box-shadow:0 6px 14px rgba(0,0,0,.06);}
+  .feat-card h3{font-size:18px;margin-bottom:8px;}
+  .feat-card p{color:var(--ink-soft);font-size:14px;}
+
+  .love-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:900px){.love-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.love-grid{grid-template-columns:1fr;}}
+  .love-card{padding:24px;border-radius:16px;background:#fff;border:1px solid var(--line);}
+  .love-card .ico{font-size:26px;margin-bottom:12px;}
+  .love-card h3{font-size:17px;margin-bottom:6px;}
+  .love-card p{font-size:13px;color:var(--ink-soft);}
+
+  .faq{max-width:740px;margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{padding:20px 4px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:700;font-size:15px;}
+  .faq-q .plus{width:24px;height:24px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px;color:var(--mango-dark);transition:transform .2s ease;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .faq-item.open .faq-a{max-height:220px;}
+  .faq-a p{padding:0 4px 20px;color:var(--ink-soft);font-size:14px;}
+
+  .cta-banner{background:var(--ink);color:#fff;border-radius:24px;padding:64px 36px;text-align:center;}
+  .cta-banner h2{font-size:30px;margin-bottom:24px;}
+
+  footer{background:var(--ink);color:#B9B9C9;padding:56px 0 24px;margin-top:0;}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;margin-top:24px;border-top:1px solid #33334a;font-size:13px;flex-wrap:wrap;gap:10px;}
+  footer .flogo{color:#fff;font-weight:900;font-size:20px;margin-bottom:10px;}
+
+  /* Explore / marketplace */
+  .page-head{padding:48px 0 24px;border-bottom:1px solid var(--line);background:var(--cream);}
+  .page-head h1{font-size:32px;margin-bottom:6px;}
+  .filter-tabs{display:flex;gap:10px;margin:20px 0 32px;flex-wrap:wrap;}
+  .filter-tab{padding:9px 18px;border-radius:100px;border:1.5px solid var(--line);font-weight:700;font-size:13px;background:#fff;cursor:pointer;}
+  .filter-tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media(max-width:900px){.card-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.card-grid{grid-template-columns:1fr;}}
+  .prod-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:transform .18s ease, box-shadow .18s ease;cursor:pointer;}
+  .prod-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08);}
+  .prod-thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff;}
+  .prod-body{padding:18px;}
+  .prod-tag{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mango-dark);background:#FFF1E4;padding:3px 10px;border-radius:100px;margin-bottom:10px;}
+  .prod-body h3{font-size:16px;margin-bottom:6px;}
+  .prod-body .creator{font-size:13px;color:var(--ink-soft);margin-bottom:12px;}
+  .prod-foot{display:flex;justify-content:space-between;align-items:center;}
+  .price{font-weight:800;font-size:16px;}
+  .empty-state{text-align:center;padding:60px 20px;color:var(--ink-soft);}
+
+  /* Course detail */
+  .cd-head{background:var(--ink);color:#fff;padding:56px 0;}
+  .cd-head .prod-tag{background:#33334a;color:#FFB066;}
+  .cd-head h1{font-size:32px;margin:10px 0;color:#fff;}
+  .cd-head p{color:#C9C9D8;max-width:640px;}
+  .cd-body{display:grid;grid-template-columns:2fr 1fr;gap:40px;padding:48px 0;align-items:start;}
+  @media(max-width:900px){.cd-body{grid-template-columns:1fr;}}
+  .lesson-item{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;}
+  .lesson-item .lk{width:34px;height:34px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .lesson-item.done .lk{background:var(--green);color:#fff;}
+  .lesson-item .lbody{flex:1;}
+  .lesson-item .lbody h4{font-size:14px;margin-bottom:2px;}
+  .lesson-item .lbody p{font-size:12px;color:var(--ink-soft);}
+  .buy-card{border:1px solid var(--line);border-radius:16px;padding:24px;position:sticky;top:90px;}
+  .buy-card .price{font-size:28px;margin-bottom:16px;}
+  .progress-bar{height:8px;background:var(--line);border-radius:100px;overflow:hidden;margin:8px 0 16px;}
+  .progress-fill{height:100%;background:var(--green);border-radius:100px;transition:width .3s ease;}
+
+  /* Dashboard */
+  .dash{display:grid;grid-template-columns:230px 1fr;min-height:70vh;}
+  @media(max-width:800px){.dash{grid-template-columns:1fr;}}
+  .dash-side{border-right:1px solid var(--line);padding:28px 16px;background:var(--cream);}
+  @media(max-width:800px){.dash-side{border-right:none;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:14px 16px;}}
+  .dash-side a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;font-weight:700;font-size:14px;color:var(--ink-soft);margin-bottom:4px;white-space:nowrap;}
+  .dash-side a.active,.dash-side a:hover{background:#fff;color:var(--mango-dark);box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .dash-main{padding:32px 28px;}
+  .dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px;}
+  .dash-header h2{font-size:24px;}
+  .stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+  @media(max-width:700px){.stat-cards{grid-template-columns:repeat(2,1fr);}}
+  .scard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;}
+  .scard .n{font-size:26px;font-weight:900;color:var(--ink);}
+  .scard .l{font-size:12px;color:var(--ink-soft);font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+  .row-card{display:flex;justify-content:space-between;align-items:center;padding:16px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff;}
+  .row-card .rc-title{font-weight:700;font-size:15px;}
+  .row-card .rc-sub{font-size:13px;color:var(--ink-soft);margin-top:2px;}
+  .row-actions{display:flex;gap:8px;}
+  .post{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;background:#fff;}
+  .post .ph{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700;font-size:14px;}
+  .post .ph .avatar{width:32px;height:32px;border-radius:50%;background:var(--mango);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}
+  .post .ptime{font-weight:400;color:var(--ink-soft);font-size:12px;}
+  .like-btn{background:none;border:none;font-size:13px;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:6px;}
+  .like-btn.liked{color:var(--mango-dark);}
+
+  /* Modal */
+  .modal-overlay{position:fixed;inset:0;background:rgba(20,20,30,.55);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:32px;position:relative;max-height:90vh;overflow-y:auto;}
+  .modal-wide{max-width:560px;}
+  .modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--cream);border:none;font-size:16px;cursor:pointer;}
+  .modal h2{font-size:22px;margin-bottom:6px;}
+  .modal .sub{color:var(--ink-soft);font-size:14px;margin-bottom:22px;}
+  .modal-switch{text-align:center;font-size:14px;color:var(--ink-soft);margin-top:16px;}
+  .modal-switch a{color:var(--mango-dark);font-weight:700;}
+  .hint{background:#FFF6EC;border:1px dashed #FFCB94;border-radius:10px;padding:10px 12px;font-size:12px;color:var(--ink-soft);margin-bottom:18px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+  /* Toast */
+  #toastWrap{position:fixed;bottom:24px;right:24px;z-index:200;display:flex;flex-direction:column;gap:10px;}
+  .toast{background:var(--ink);color:#fff;padding:14px 20px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:slidein .25s ease;}
+  @keyframes slidein{from{transform:translateX(30px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+  .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .thumb-grad-1{background:linear-gradient(135deg,#FF9A3D,#E85D04);}
+  .thumb-grad-2{background:linear-gradient(135deg,#5B8DEF,#2F5FD0);}
+  .thumb-grad-3{background:linear-gradient(135deg,#1FA971,#0E7A50);}
+  .thumb-grad-4{background:linear-gradient(135deg,#B15BEF,#7A2FD0);}
+  .thumb-grad-5{background:linear-gradient(135deg,#EF5B8D,#D0296A);}
+</style>
+</head>
+<body>
+
+<div id="toastWrap"></div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="container nav">
+    <a class="logo" onclick="showView('landing')">Tag<span class="dot">Mango</span></a>
+    <nav class="nav-links">
+      <a onclick="showView('landing');scrollToId('features')">Features</a>
+      <a onclick="showView('explore')">Explore</a>
+      <a onclick="showView('landing');scrollToId('faq')">FAQ</a>
+    </nav>
+    <div class="nav-cta" id="navCta"></div>
+  </div>
+</header>
+
+<!-- ===== LANDING VIEW ===== -->
+<div class="view active" id="view-landing">
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow">The All-in-One Creator Platform</span>
+      <h1>Create your own <span class="accent">learning social network.</span></h1>
+      <p>Launch courses, run workshops, grow memberships, and build engaged communities with gamified learning — all under your own brand.</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" onclick="openAuthModal('signup')">Get Started for FREE</a>
+        <a class="btn btn-outline" onclick="showView('explore')">Explore Marketplace</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">7000+</div><div class="label">Creators</div></div>
+        <div class="stat"><div class="num">₹1000Cr+</div><div class="label">Per year creator earnings</div></div>
+        <div class="stat"><div class="num">9M+</div><div class="label">Students Impacted</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="sec-head"><h2>What creators do on TagMango</h2><p>Everything you need to launch, sell, and scale your knowledge business — in one platform.</p></div>
+      <div class="grid-5">
+        <div class="feat-card"><div class="ico">🎓</div><h3>Courses</h3><p>Offer interactive courses with assignments and forums to engage your learners.</p></div>
+        <div class="feat-card"><div class="ico">🎥</div><h3>Workshops</h3><p>Host Zoom webinars and live sessions with attendance tracking built in.</p></div>
+        <div class="feat-card"><div class="ico">💳</div><h3>Memberships</h3><p>Create exclusive, recurring revenue streams with members-only access.</p></div>
+        <div class="feat-card"><div class="ico">🏆</div><h3>Gamified Communities</h3><p>Points, badges and leaderboards that turn learning into a game.</p></div>
+        <div class="feat-card"><div class="ico">🗓️</div><h3>1:1 Consultations</h3><p>Host 1-to-1 calls — create, cancel and reschedule with ease.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--cream);">
+    <div class="container">
+      <div class="sec-head"><h2>Why creators ❤️ TagMango</h2></div>
+      <div class="love-grid">
+        <div class="love-card"><div class="ico">💰</div><h3>Save Money and Time</h3><p>Reduce your tool-stack expenses by up to 80%.</p></div>
+        <div class="love-card"><div class="ico">📈</div><h3>Boost Your Conversions</h3><p>A 20% average lift in conversions for creators.</p></div>
+        <div class="love-card"><div class="ico">🛡️</div><h3>Anti-Piracy Protection</h3><p>Pirated content is automatically taken down.</p></div>
+        <div class="love-card"><div class="ico">🔒</div><h3>DRM Security</h3><p>Your video content stays protected end-to-end.</p></div>
+        <div class="love-card"><div class="ico">🤝</div><h3>Dedicated Account Manager</h3><p>A content strategist supports you from launch to scale.</p></div>
+        <div class="love-card"><div class="ico">🕐</div><h3>24/7 Support</h3><p>Help whenever you need it, day or night.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head"><h2>Still not convinced?</h2><p>Talk to our specialist and find out why creators love us so much.</p></div>
+      <div class="faq" id="faqList">
+        <div class="faq-item open"><div class="faq-q" onclick="toggleFaq(this)"><span>How can I become a Creator of TagMango?</span><span class="plus">+</span></div><div class="faq-a"><p>Simply sign up, add your details, and you can start hosting workshops and courses right away.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How can I monetise on TagMango?</span><span class="plus">+</span></div><div class="faq-a"><p>By building workshops and courses and monetising through your existing audience.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Do I need a big following to become a Creator?</span><span class="plus">+</span></div><div class="faq-a"><p>Not at all. All you need is a skill and a community that wants to learn from you.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Can a Creator also subscribe to other creators' content?</span><span class="plus">+</span></div><div class="faq-a"><p>Absolutely — browse the Explore marketplace and enroll in any course or workshop.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Your course, community, workshop is worth more on TagMango</h2>
+        <a class="btn btn-primary" onclick="openAuthModal('signup')">Get Started for FREE</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== EXPLORE VIEW ===== -->
+<div class="view" id="view-explore">
+  <div class="page-head">
+    <div class="container">
+      <h1>Explore courses &amp; workshops</h1>
+      <p style="color:var(--ink-soft);">Real listings created right here in this demo — try creating your own from the dashboard.</p>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-f="all" onclick="setFilter('all',this)">All</button>
+        <button class="filter-tab" data-f="course" onclick="setFilter('course',this)">Courses</button>
+        <button class="filter-tab" data-f="workshop" onclick="setFilter('workshop',this)">Workshops</button>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="padding:36px 24px 80px;">
+    <div class="card-grid" id="exploreGrid"></div>
+  </div>
+</div>
+
+<!-- ===== COURSE/WORKSHOP DETAIL VIEW ===== -->
+<div class="view" id="view-detail">
+  <div class="cd-head">
+    <div class="container">
+      <a onclick="showView('explore')" style="color:#FFB066;font-weight:700;font-size:13px;">← Back to Explore</a>
+      <div id="cdTag"></div>
+      <h1 id="cdTitle"></h1>
+      <p id="cdDesc"></p>
+      <p style="margin-top:10px;color:#FFB066;font-weight:700;font-size:14px;" id="cdCreator"></p>
+    </div>
+  </div>
+  <div class="container cd-body">
+    <div id="cdMain"></div>
+    <div id="cdSide"></div>
+  </div>
+</div>
+
+<!-- ===== MY LEARNING VIEW ===== -->
+<div class="view" id="view-learning">
+  <div class="page-head"><div class="container"><h1>My Learning</h1><p style="color:var(--ink-soft);">Everything you've enrolled in.</p></div></div>
+  <div class="container" style="padding:36px 24px 80px;"><div class="card-grid" id="learningGrid"></div></div>
+</div>
+
+<!-- ===== DASHBOARD VIEW ===== -->
+<div class="view" id="view-dashboard">
+  <div class="dash">
+    <div class="dash-side" id="dashSide">
+      <a data-tab="overview" onclick="setDashTab('overview')">📊 Overview</a>
+      <a data-tab="courses" onclick="setDashTab('courses')">🎓 My Courses</a>
+      <a data-tab="workshops" onclick="setDashTab('workshops')">🎥 My Workshops</a>
+      <a data-tab="community" onclick="setDashTab('community')">💬 Community</a>
+      <a data-tab="settings" onclick="setDashTab('settings')">⚙️ Settings</a>
+    </div>
+    <div class="dash-main" id="dashMain"></div>
+  </div>
+</div>
+
+<!-- ===== FOOTER (hidden on dashboard/detail) ===== -->
+<footer id="siteFooter">
+  <div class="container">
+    <div class="flogo">Tag<span style="color:var(--mango);">Mango</span></div>
+    <p style="max-width:320px;font-size:14px;">The all-in-one creator platform to launch courses, run workshops, and build communities. This is a fully-interactive sample build.</p>
+    <div class="footer-bottom">
+      <span>TagMango Inc. © 2026. All rights reserved. (Demo build)</span>
+      <span>Built as a sample project</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== MODALS ===== -->
+<div class="modal-overlay" id="modal-auth">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-auth')">✕</button>
+    <div id="authModalBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-checkout">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-checkout')">✕</button>
+    <div id="checkoutBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-course">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('modal-course')">✕</button>
+    <h2 id="courseModalTitle">Create a course</h2>
+    <p class="sub">Fill in the basics — you can add lessons after.</p>
+    <form onsubmit="return submitCourseForm(event)">
+      <div class="field"><label>Course title</label><input id="cTitle" required placeholder="e.g. Zero to Hero: Instagram Growth"></div>
+      <div class="field"><label>Description</label><textarea id="cDesc" rows="3" required placeholder="What will students learn?"></textarea></div>
+      <div class="two-col">
+        <div class="field"><label>Price (₹)</label><input id="cPrice" type="number" min="0" required placeholder="1999"></div>
+        <div class="field"><label>Category</label>
+          <select id="cCategory">
+            <option>Marketing</option><option>Finance</option><option>Design</option><option>Fitness</option><option>Technology</option><option>Personal Growth</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Save course</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-lesson">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-lesson')">✕</button>
+    <h2>Add a lesson</h2>
+    <p class="sub">Give it a title and the lesson content.</p>
+    <form onsubmit="return submitLessonForm(event)">
+      <div class="field"><label>Lesson title</label><input id="lTitle" required placeholder="e.g. Content pillars that convert"></div>
+      <div class="field"><label>Lesson content</label><textarea id="lContent" rows="4" required placeholder="Write the lesson text here..."></textarea></div>
+      <button class="btn btn-primary btn-block" type="submit">Add lesson</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-workshop">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-workshop')">✕</button>
+    <h2>Create a workshop</h2>
+    <p class="sub">Live sessions your audience can book a seat for.</p>
+    <form onsubmit="return submitWorkshopForm(event)">
+      <div class="field"><label>Workshop title</label><input id="wTitle" required placeholder="e.g. Live Q&A: Pricing your first course"></div>
+      <div class="two-col">
+        <div class="field"><label>Date</label><input id="wDate" type="date" required></div>
+        <div class="field"><label>Time</label><input id="wTime" type="time" required></div>
+      </div>
+      <div class="field"><label>Price (₹, 0 for free)</label><input id="wPrice" type="number" min="0" required placeholder="499"></div>
+      <button class="btn btn-primary btn-block" type="submit">Save workshop</button>
+    </form>
+  </div>
+</div>
+
+<script>
+/* ============ STORAGE HELPERS ============ */
+/* Tries Claude's artifact storage first (works in the in-chat preview),
+   falls back to localStorage (works when the file is downloaded and opened
+   directly, or hosted anywhere), and finally an in-memory object so the
+   app never breaks even if both are blocked (e.g. private browsing). */
+const memoryStore = {};
+function hasWindowStorage(){
+  return typeof window !== 'undefined' && !!window.storage && typeof window.storage.get === 'function';
+}
+function hasLocalStorage(){
+  try{ const k='__tm_test__'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; }
+  catch(e){ return false; }
+}
+async function storGet(key, fallback){
+  if(hasWindowStorage()){
+    try{
+      const r = await window.storage.get(key);
+      return r ? JSON.parse(r.value) : fallback;
+    }catch(e){ /* key missing or API unavailable, fall through */ }
+  }
+  if(hasLocalStorage()){
+    try{
+      const raw = localStorage.getItem('tm_demo_'+key);
+      return raw !== null ? JSON.parse(raw) : fallback;
+    }catch(e){ /* fall through */ }
+  }
+  return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+}
+async function storSet(key, value){
+  memoryStore[key] = value; // always keep an in-memory copy as a safety net
+  if(hasWindowStorage()){
+    try{ await window.storage.set(key, JSON.stringify(value)); return; }
+    catch(e){ /* fall through to localStorage */ }
+  }
+  if(hasLocalStorage()){
+    try{ localStorage.setItem('tm_demo_'+key, JSON.stringify(value)); return; }
+    catch(e){ /* fall through */ }
+  }
+}
+
+/* ============ STATE ============ */
+let DB = { users: [], session: null, courses: [], workshops: [], enrollments: [], posts: [] };
+let appReady = false;
+let currentFilter = 'all';
+let currentDashTab = 'overview';
+let currentDetail = null; // {type:'course'|'workshop', id}
+
+function uid(prefix){ return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function toast(msg){
+  const wrap = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className='toast'; t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),300); }, 2600);
+}
+
+/* ============ INIT / SEED ============ */
+async function init(){
+  DB.users = await storGet('tm_users', []);
+  DB.session = await storGet('tm_session', null);
+  DB.courses = await storGet('tm_courses', null);
+  DB.workshops = await storGet('tm_workshops', null);
+  DB.enrollments = await storGet('tm_enrollments', []);
+  DB.posts = await storGet('tm_posts', null);
+
+  if(DB.courses === null){
+    DB.courses = [
+      {id:uid('c'), title:'Zero to Hero: Instagram Growth', desc:'Learn to grow an engaged, buying audience from scratch using a repeatable content system.', price:1999, category:'Marketing', creatorEmail:'demo@tagmango.com', creatorName:'Priya Sharma', grad:'thumb-grad-1', icon:'📸',
+        lessons:[
+          {id:uid('l'),title:'Intro to positioning',content:'Define who you serve and why they should follow you over anyone else.'},
+          {id:uid('l'),title:'Content pillars',content:'Pick 3-4 recurring themes so your content stays consistent and recognisable.'},
+          {id:uid('l'),title:'Reels that convert',content:'A simple hook-body-CTA structure for short-form video that actually sells.'}
+        ]},
+      {id:uid('c'), title:'Full-Stack Trading Bootcamp', desc:'A structured curriculum to master options trading from fundamentals to strategy.', price:4999, category:'Finance', creatorEmail:'demo@tagmango.com', creatorName:'Rahul Mehta', grad:'thumb-grad-2', icon:'📈',
+        lessons:[
+          {id:uid('l'),title:'Market fundamentals',content:'How options are priced and the greeks that drive that price.'},
+          {id:uid('l'),title:'Risk management',content:'Position sizing rules that keep one bad trade from wiping you out.'}
+        ]}
+    ];
+    await storSet('tm_courses', DB.courses);
+  }
+  if(DB.workshops === null){
+    const d = new Date(); d.setDate(d.getDate()+5);
+    DB.workshops = [
+      {id:uid('w'), title:'Live Q&A: Pricing your first course', date: d.toISOString().slice(0,10), time:'19:00', price:499, creatorEmail:'demo@tagmango.com', creatorName:'Priya Sharma', grad:'thumb-grad-3', icon:'🎥'}
+    ];
+    await storSet('tm_workshops', DB.workshops);
+  }
+  if(DB.posts === null){
+    DB.posts = [
+      {id:uid('p'), authorName:'Priya Sharma', text:'Just crossed 500 students in the Instagram Growth cohort 🎉 thank you all!', time:Date.now()-1000*60*60*5, likes:12, likedByMe:false}
+    ];
+    await storSet('tm_posts', DB.posts);
+  }
+  if(DB.users.length === 0){
+    DB.users = [{name:'Demo Creator', email:'demo@tagmango.com', password:'demo123'}];
+    await storSet('tm_users', DB.users);
+  }
+
+  renderNav();
+  renderExplore();
+  showView('landing');
+  appReady = true;
+}
+
+/* ============ NAV / AUTH ============ */
+function currentUser(){
+  if(!DB.session) return null;
+  return DB.users.find(u=>u.email===DB.session.email) || null;
+}
+
+function renderNav(){
+  const cta = document.getElementById('navCta');
+  const u = currentUser();
+  if(!u){
+    cta.innerHTML = '<a class="btn btn-outline btn-sm" onclick="openAuthModal(\'login\')">Login</a><a class="btn btn-primary btn-sm" onclick="openAuthModal(\'signup\')">Get Started for FREE</a>';
+  } else {
+    const initials = u.name.split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase();
+    cta.innerHTML =
+      '<a class="btn btn-outline btn-sm" onclick="showView(\'learning\')">My Learning</a>' +
+      '<a class="btn btn-primary btn-sm" onclick="showView(\'dashboard\')">Dashboard</a>' +
+      '<div class="user-chip" onclick="toggleUserMenu()"><div class="avatar">'+initials+'</div><span>'+u.name.split(' ')[0]+'</span>' +
+        '<div class="user-menu" id="userMenu"><a onclick="showView(\'dashboard\')">Dashboard</a><a onclick="showView(\'learning\')">My Learning</a><a onclick="logout()">Log out</a></div>' +
+      '</div>';
+  }
+}
+function toggleUserMenu(){ document.getElementById('userMenu').classList.toggle('open'); }
+document.addEventListener('click', function(e){
+  const menu = document.getElementById('userMenu');
+  if(menu && !e.target.closest('.user-chip')) menu.classList.remove('open');
+});
+
+function openAuthModal(mode){
+  const body = document.getElementById('authModalBody');
+  if(mode==='login'){
+    body.innerHTML =
+      '<h2>Welcome back</h2><p class="sub">Log in to your TagMango account.</p>' +
+      '<div class="hint">Demo login → <b>demo@tagmango.com</b> / <b>demo123</b></div>' +
+      '<form onsubmit="return doLogin(event)">' +
+        '<div class="field"><label>Email</label><input id="liEmail" type="email" required placeholder="you@example.com"></div>' +
+        '<div class="field"><label>Password</label><input id="liPass" type="password" required placeholder="••••••••"></div>' +
+        '<button class="btn btn-primary btn-block" type="submit">Log in</button>' +
+      '</form>' +
+      '<div class="modal-switch">New here? <a onclick="openAuthModal(\'signup\')">Create an account</a></div>';
+  } else {
+    body.innerHTML =
+      '<h2>Create your account</h2><p class="sub">Start hosting courses and workshops in under 60 seconds.</p>' +
+      '<form onsubmit="return doSignup(event)">' +
+        '<div class="field"><label>Full name</label><input id="suName" required placeholder="Jordan Lee"></div>' +
+        '<div class="field"><label>Email</label><input id="suEmail" type="email" required placeholder="you@example.com"></div>' +
+        '<div class="field"><label>Password</label><input id="suPass" type="password" required minlength="4" placeholder="At least 4 characters"></div>' +
+        '<button class="btn btn-primary btn-block" type="submit">Get Started for FREE</button>' +
+      '</form>' +
+      '<div class="modal-switch">Already have an account? <a onclick="openAuthModal(\'login\')">Log in</a></div>';
+  }
+  openModal('modal-auth');
+}
+
+async function doLogin(e){
+  e.preventDefault();
+  if(!appReady){ toast('Still loading — please try again in a second'); return false; }
+  const email = document.getElementById('liEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('liPass').value.trim();
+  const u = DB.users.find(x=>x.email.toLowerCase()===email && x.password.trim()===pass);
+  if(!u){ toast('Incorrect email or password'); return false; }
+  DB.session = {email:u.email};
+  await storSet('tm_session', DB.session);
+  closeModal('modal-auth');
+  renderNav();
+  toast('Welcome back, '+u.name.split(' ')[0]+'!');
+  showView('dashboard');
+  return false;
+}
+
+async function doSignup(e){
+  e.preventDefault();
+  if(!appReady){ toast('Still loading — please try again in a second'); return false; }
+  const name = document.getElementById('suName').value.trim();
+  const email = document.getElementById('suEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('suPass').value;
+  if(DB.users.find(x=>x.email.toLowerCase()===email)){ toast('An account with that email already exists'); return false; }
+  const u = {name, email, password: pass};
+  DB.users.push(u);
+  await storSet('tm_users', DB.users);
+  DB.session = {email:u.email};
+  await storSet('tm_session', DB.session);
+  closeModal('modal-auth');
+  renderNav();
+  toast('Account created — welcome to TagMango!');
+  showView('dashboard');
+  return false;
+}
+
+async function logout(){
+  DB.session = null;
+  await storSet('tm_session', null);
+  renderNav();
+  toast('Logged out');
+  showView('landing');
+}
+
+/* ============ MODAL HELPERS ============ */
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(ov=>{
+  ov.addEventListener('click', e=>{ if(e.target===ov) ov.classList.remove('open'); });
+});
+
+/* ============ ROUTING ============ */
+function showView(name, param){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.getElementById('siteFooter').style.display = (name==='dashboard') ? 'none' : 'block';
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  if(name==='explore') renderExplore();
+  if(name==='dashboard'){
+    if(!currentUser()){ showView('landing'); openAuthModal('login'); toast('Log in to access your dashboard'); return; }
+    setDashTab(currentDashTab);
+  }
+  if(name==='learning'){
+    if(!currentUser()){ showView('landing'); openAuthModal('login'); toast('Log in to see your learning'); return; }
+    renderLearning();
+  }
+}
+function scrollToId(id){ setTimeout(()=>{ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }, 50); }
+
+function toggleFaq(el){
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+/* ============ EXPLORE ============ */
+function setFilter(f, btn){
+  currentFilter = f;
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderExplore();
+}
+
+function priceLabel(p){ return p>0 ? ('₹'+p) : 'Free'; }
+
+function renderExplore(){
+  const grid = document.getElementById('exploreGrid');
+  let items = [];
+  if(currentFilter==='all' || currentFilter==='course') items = items.concat(DB.courses.map(c=>({...c, _type:'course'})));
+  if(currentFilter==='all' || currentFilter==='workshop') items = items.concat(DB.workshops.map(w=>({...w, _type:'workshop'})));
+  if(items.length===0){ grid.innerHTML = '<div class="empty-state">Nothing here yet. Create something from your dashboard!</div>'; return; }
+  grid.innerHTML = items.map(cardHtml).join('');
+}
+
+function cardHtml(item){
+  const type = item._type;
+  const tag = type==='course' ? (item.category||'Course') : 'Workshop';
+  return '<div class="prod-card" onclick="openDetail(\''+type+'\',\''+item.id+'\')">' +
+    '<div class="prod-thumb '+item.grad+'">'+item.icon+'</div>' +
+    '<div class="prod-body">' +
+      '<span class="prod-tag">'+tag+'</span>' +
+      '<h3>'+escapeHtml(item.title)+'</h3>' +
+      '<div class="creator">by '+escapeHtml(item.creatorName)+(type==='workshop' ? ' · '+item.date : '')+'</div>' +
+      '<div class="prod-foot"><span class="price">'+priceLabel(item.price)+'</span><span style="font-size:13px;font-weight:700;color:var(--mango-dark);">View →</span></div>' +
+    '</div></div>';
+}
+
+function escapeHtml(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+/* ============ DETAIL ============ */
+function isEnrolled(type, id){
+  const u = currentUser();
+  if(!u) return false;
+  return DB.enrollments.some(e=>e.email===u.email && e.type===type && e.itemId===id);
+}
+
+function openDetail(type, id){
+  currentDetail = {type, id};
+  const item = type==='course' ? DB.courses.find(c=>c.id===id) : DB.workshops.find(w=>w.id===id);
+  if(!item) return;
+  document.getElementById('cdTag').innerHTML = '<span class="prod-tag">'+(type==='course'?(item.category||'Course'):'Workshop')+'</span>';
+  document.getElementById('cdTitle').textContent = item.title;
+  document.getElementById('cdDesc').textContent = type==='course' ? item.desc : ('Live session on '+item.date+' at '+item.time+'.');
+  document.getElementById('cdCreator').textContent = 'Hosted by '+item.creatorName;
+
+  const enrolled = isEnrolled(type, id);
+  const main = document.getElementById('cdMain');
+  if(type==='course'){
+    const total = item.lessons.length;
+    const done = enrolled ? (getProgress(id).length) : 0;
+    main.innerHTML = '<h3 style="margin-bottom:16px;">Curriculum ('+total+' lessons)</h3>' +
+      item.lessons.map(l=>{
+        const isDone = enrolled && getProgress(id).includes(l.id);
+        return '<div class="lesson-item '+(isDone?'done':'')+'">' +
+          '<div class="lk">'+(enrolled ? (isDone?'✓':'▶') : '🔒')+'</div>' +
+          '<div class="lbody"><h4>'+escapeHtml(l.title)+'</h4>' +
+          (enrolled ? '<p>'+escapeHtml(l.content)+'</p>' : '<p>Enroll to unlock this lesson</p>') + '</div>' +
+          (enrolled ? '<button class="btn btn-sm '+(isDone?'btn-outline':'btn-primary')+'" onclick="toggleLesson(\''+id+'\',\''+l.id+'\')">'+(isDone?'Mark undone':'Mark done')+'</button>' : '') +
+        '</div>';
+      }).join('');
+  } else {
+    main.innerHTML = '<h3 style="margin-bottom:12px;">About this workshop</h3><p style="color:var(--ink-soft);">A live, interactive session hosted on TagMango\'s built-in video call tool. '+(enrolled? 'You\'re registered — check your email for the join link (demo).' : 'Reserve your seat to get the join link.')+'</p>';
+  }
+
+  const side = document.getElementById('cdSide');
+  let sideHtml = '<div class="buy-card">';
+  if(type==='course'){
+    const total = item.lessons.length;
+    const doneCount = enrolled ? getProgress(id).length : 0;
+    const pct = total ? Math.round((doneCount/total)*100) : 0;
+    sideHtml += '<div class="price">'+priceLabel(item.price)+'</div>';
+    if(enrolled){
+      sideHtml += '<div style="font-size:13px;color:var(--ink-soft);margin-bottom:4px;">Your progress</div>' +
+        '<div class="progress-bar"><div class="progress-fill" style="width:'+pct+'%"></div></div>' +
+        '<div style="font-size:13px;font-weight:700;margin-bottom:16px;">'+pct+'% complete</div>' +
+        '<button class="btn btn-outline btn-block" disabled>✓ Enrolled</button>';
+    } else {
+      sideHtml += '<button class="btn btn-primary btn-block" onclick="startCheckout(\'course\',\''+id+'\')">Enroll now</button>';
+    }
+  } else {
+    sideHtml += '<div class="price">'+priceLabel(item.price)+'</div>' +
+      '<div style="font-size:13px;color:var(--ink-soft);margin-bottom:16px;">'+item.date+' · '+item.time+'</div>' +
+      (enrolled ? '<button class="btn btn-outline btn-block" disabled>✓ Seat reserved</button>' : '<button class="btn btn-primary btn-block" onclick="startCheckout(\'workshop\',\''+id+'\')">Reserve seat</button>');
+  }
+  sideHtml += '</div>';
+  side.innerHTML = sideHtml;
+
+  showView('detail');
+}
+
+function getProgress(courseId){
+  const u = currentUser();
+  if(!u) return [];
+  const enr = DB.enrollments.find(e=>e.email===u.email && e.type==='course' && e.itemId===courseId);
+  return enr ? (enr.progress||[]) : [];
+}
+
+async function toggleLesson(courseId, lessonId){
+  const u = currentUser();
+  const enr = DB.enrollments.find(e=>e.email===u.email && e.type==='course' && e.itemId===courseId);
+  if(!enr) return;
+  enr.progress = enr.progress || [];
+  const idx = enr.progress.indexOf(lessonId);
+  if(idx>-1) enr.progress.splice(idx,1); else enr.progress.push(lessonId);
+  await storSet('tm_enrollments', DB.enrollments);
+  openDetail('course', courseId);
+}
+
+/* ============ CHECKOUT ============ */
+let pendingPurchase = null;
+function startCheckout(type, id){
+  if(!currentUser()){ openAuthModal('signup'); toast('Create an account to enroll'); return; }
+  const item = type==='course' ? DB.courses.find(c=>c.id===id) : DB.workshops.find(w=>w.id===id);
+  pendingPurchase = {type, id};
+  const body = document.getElementById('checkoutBody');
+  body.innerHTML = '<h2>Checkout</h2><p class="sub">'+escapeHtml(item.title)+' — <b>'+priceLabel(item.price)+'</b></p>' +
+    (item.price>0 ? (
+    '<form onsubmit="return payNow(event)">' +
+      '<div class="field"><label>Name on card</label><input required placeholder="Jordan Lee"></div>' +
+      '<div class="field"><label>Card number</label><input id="ckCard" required maxlength="19" placeholder="4242 4242 4242 4242"></div>' +
+      '<div class="two-col"><div class="field"><label>Expiry</label><input required placeholder="MM/YY"></div><div class="field"><label>CVV</label><input required maxlength="3" placeholder="123"></div></div>' +
+      '<button class="btn btn-primary btn-block" type="submit" id="payBtn">Pay '+priceLabel(item.price)+'</button>' +
+      '<p style="font-size:12px;text-align:center;color:var(--ink-soft);margin-top:12px;">Demo checkout — no real payment is processed.</p>' +
+    '</form>') : (
+    '<button class="btn btn-primary btn-block" onclick="payNow(event,true)">Confirm free enrollment</button>'
+    ));
+  openModal('modal-checkout');
+}
+
+async function payNow(e, free){
+  if(e && e.preventDefault) e.preventDefault();
+  if(!free){
+    const btn = document.getElementById('payBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Processing...';
+    await new Promise(r=>setTimeout(r, 1100));
+  }
+  const u = currentUser();
+  DB.enrollments.push({email:u.email, type:pendingPurchase.type, itemId:pendingPurchase.id, progress:[], purchasedAt:Date.now()});
+  await storSet('tm_enrollments', DB.enrollments);
+  closeModal('modal-checkout');
+  toast('Payment successful — you\'re enrolled! 🎉');
+  openDetail(pendingPurchase.type, pendingPurchase.id);
+  return false;
+}
+
+/* ============ MY LEARNING ============ */
+function renderLearning(){
+  const u = currentUser();
+  const grid = document.getElementById('learningGrid');
+  const mine = DB.enrollments.filter(e=>e.email===u.email);
+  if(mine.length===0){ grid.innerHTML = '<div class="empty-state">You haven\'t enrolled in anything yet. <br><a class="btn btn-primary" style="margin-top:16px;" onclick="showView(\'explore\')">Explore courses</a></div>'; return; }
+  grid.innerHTML = mine.map(e=>{
+    const item = e.type==='course' ? DB.courses.find(c=>c.id===e.itemId) : DB.workshops.find(w=>w.id===e.itemId);
+    if(!item) return '';
+    return cardHtml({...item, _type:e.type});
+  }).join('');
+}
+
+/* ============ DASHBOARD ============ */
+function setDashTab(tab){
+  currentDashTab = tab;
+  document.querySelectorAll('#dashSide a').forEach(a=>a.classList.toggle('active', a.dataset.tab===tab));
+  const main = document.getElementById('dashMain');
+  const u = currentUser();
+  if(!u){ return; }
+  const myCourses = DB.courses.filter(c=>c.creatorEmail===u.email);
+  const myWorkshops = DB.workshops.filter(w=>w.creatorEmail===u.email);
+
+  if(tab==='overview'){
+    const totalStudents = new Set(DB.enrollments.filter(e => myCourses.some(c=>c.id===e.itemId) || myWorkshops.some(w=>w.id===e.itemId)).map(e=>e.email)).size;
+    const earnings = DB.enrollments.reduce((sum,e)=>{
+      const c = myCourses.find(c=>c.id===e.itemId && e.type==='course');
+      const w = myWorkshops.find(w=>w.id===e.itemId && e.type==='workshop');
+      return sum + (c?c.price:0) + (w?w.price:0);
+    },0);
+    main.innerHTML = '<div class="dash-header"><h2>Overview</h2></div>' +
+      '<div class="stat-cards">' +
+        '<div class="scard"><div class="n">'+myCourses.length+'</div><div class="l">Courses</div></div>' +
+        '<div class="scard"><div class="n">'+myWorkshops.length+'</div><div class="l">Workshops</div></div>' +
+        '<div class="scard"><div class="n">'+totalStudents+'</div><div class="l">Students</div></div>' +
+        '<div class="scard"><div class="n">₹'+earnings+'</div><div class="l">Earnings</div></div>' +
+      '</div>' +
+      '<h3 style="margin-bottom:14px;">Recent activity</h3>' +
+      (DB.enrollments.filter(e => myCourses.some(c=>c.id===e.itemId) || myWorkshops.some(w=>w.id===e.itemId)).slice(-5).reverse().map(e=>{
+        const item = e.type==='course' ? myCourses.find(c=>c.id===e.itemId) : myWorkshops.find(w=>w.id===e.itemId);
+        return '<div class="row-card"><div><div class="rc-title">'+e.email+'</div><div class="rc-sub">enrolled in '+(item?item.title:'')+'</div></div></div>';
+      }).join('') || '<div class="empty-state">No enrollments yet — share your Explore listing!</div>');
+  }
+
+  if(tab==='courses'){
+    main.innerHTML = '<div class="dash-header"><h2>My Courses</h2><button class="btn btn-primary" onclick="openCourseModal()">+ Create Course</button></div>' +
+      (myCourses.length ? myCourses.map(c=>{
+        const students = DB.enrollments.filter(e=>e.type==='course' && e.itemId===c.id).length;
+        return '<div class="row-card"><div><div class="rc-title">'+escapeHtml(c.title)+'</div><div class="rc-sub">'+c.lessons.length+' lessons · '+students+' students · '+priceLabel(c.price)+'</div></div>' +
+          '<div class="row-actions">' +
+            '<button class="btn btn-outline btn-sm" onclick="openAddLesson(\''+c.id+'\')">+ Lesson</button>' +
+            '<button class="btn btn-outline btn-sm" onclick="openDetail(\'course\',\''+c.id+'\')">View</button>' +
+            '<button class="btn btn-danger btn-sm" onclick="deleteCourse(\''+c.id+'\')">Delete</button>' +
+          '</div></div>';
+      }).join('') : '<div class="empty-state">No courses yet. Create your first one!</div>');
+  }
+
+  if(tab==='workshops'){
+    main.innerHTML = '<div class="dash-header"><h2>My Workshops</h2><button class="btn btn-primary" onclick="openModal(\'modal-workshop\')">+ Create Workshop</button></div>' +
+      (myWorkshops.length ? myWorkshops.map(w=>{
+        const attendees = DB.enrollments.filter(e=>e.type==='workshop' && e.itemId===w.id).length;
+        const upcoming = new Date(w.date) >= new Date(new Date().toDateString());
+        return '<div class="row-card"><div><div class="rc-title">'+escapeHtml(w.title)+'</div><div class="rc-sub">'+w.date+' · '+w.time+' · '+attendees+' registered · '+(upcoming?'Upcoming':'Past')+'</div></div>' +
+          '<div class="row-actions"><button class="btn btn-outline btn-sm" onclick="openDetail(\'workshop\',\''+w.id+'\')">View</button><button class="btn btn-danger btn-sm" onclick="deleteWorkshop(\''+w.id+'\')">Delete</button></div></div>';
+      }).join('') : '<div class="empty-state">No workshops yet. Schedule your first live session!</div>');
+  }
+
+  if(tab==='community'){
+    main.innerHTML = '<div class="dash-header"><h2>Community Feed</h2></div>' +
+      '<div class="field"><textarea id="postText" rows="3" placeholder="Share an update with your community..."></textarea></div>' +
+      '<button class="btn btn-primary" style="margin-bottom:24px;" onclick="createPost()">Post</button>' +
+      DB.posts.slice().reverse().map(p=>{
+        const initials = p.authorName.split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase();
+        return '<div class="post"><div class="ph"><div class="avatar">'+initials+'</div>'+escapeHtml(p.authorName)+' <span class="ptime">· '+timeAgo(p.time)+'</span></div>' +
+          '<p style="font-size:14px;margin-bottom:12px;">'+escapeHtml(p.text)+'</p>' +
+          '<button class="like-btn '+(p.likedByMe?'liked':'')+'" onclick="toggleLike(\''+p.id+'\')">'+(p.likedByMe?'❤️':'🤍')+' '+p.likes+' likes</button></div>';
+      }).join('');
+  }
+
+  if(tab==='settings'){
+    main.innerHTML = '<div class="dash-header"><h2>Settings</h2></div>' +
+      '<div class="field" style="max-width:400px;"><label>Display name</label><input id="setName" value="'+escapeHtml(u.name)+'"></div>' +
+      '<div class="field" style="max-width:400px;"><label>Email</label><input value="'+escapeHtml(u.email)+'" disabled></div>' +
+      '<button class="btn btn-primary" onclick="saveSettings()">Save changes</button>' +
+      '<div style="margin-top:32px;"><button class="btn btn-outline" onclick="logout()">Log out</button></div>';
+  }
+}
+
+async function saveSettings(){
+  const u = currentUser();
+  u.name = document.getElementById('setName').value.trim() || u.name;
+  await storSet('tm_users', DB.users);
+  renderNav();
+  toast('Settings saved');
+  setDashTab('settings');
+}
+
+function timeAgo(ts){
+  const mins = Math.floor((Date.now()-ts)/60000);
+  if(mins<60) return mins+'m ago';
+  const hrs = Math.floor(mins/60);
+  if(hrs<24) return hrs+'h ago';
+  return Math.floor(hrs/24)+'d ago';
+}
+
+async function createPost(){
+  const text = document.getElementById('postText').value.trim();
+  if(!text) return;
+  const u = currentUser();
+  DB.posts.push({id:uid('p'), authorName:u.name, text, time:Date.now(), likes:0, likedByMe:false});
+  await storSet('tm_posts', DB.posts);
+  toast('Posted to your community');
+  setDashTab('community');
+}
+async function toggleLike(id){
+  const p = DB.posts.find(x=>x.id===id);
+  if(!p) return;
+  p.likedByMe = !p.likedByMe;
+  p.likes += p.likedByMe ? 1 : -1;
+  await storSet('tm_posts', DB.posts);
+  setDashTab('community');
+}
+
+/* ============ COURSE / LESSON / WORKSHOP CRUD ============ */
+function openCourseModal(){
+  document.getElementById('cTitle').value='';
+  document.getElementById('cDesc').value='';
+  document.getElementById('cPrice').value='';
+  openModal('modal-course');
+}
+async function submitCourseForm(e){
+  e.preventDefault();
+  const u = currentUser();
+  const c = {
+    id: uid('c'),
+    title: document.getElementById('cTitle').value.trim(),
+    desc: document.getElementById('cDesc').value.trim(),
+    price: Number(document.getElementById('cPrice').value)||0,
+    category: document.getElementById('cCategory').value,
+    creatorEmail: u.email, creatorName: u.name,
+    grad: ['thumb-grad-1','thumb-grad-2','thumb-grad-3','thumb-grad-4','thumb-grad-5'][Math.floor(Math.random()*5)],
+    icon: ['🎓','📘','🚀','✨','🎯'][Math.floor(Math.random()*5)],
+    lessons: []
+  };
+  DB.courses.push(c);
+  await storSet('tm_courses', DB.courses);
+  closeModal('modal-course');
+  toast('Course created!');
+  setDashTab('courses');
+  return false;
+}
+async function deleteCourse(id){
+  DB.courses = DB.courses.filter(c=>c.id!==id);
+  await storSet('tm_courses', DB.courses);
+  toast('Course deleted');
+  setDashTab('courses');
+}
+
+let lessonTargetCourse = null;
+function openAddLesson(courseId){
+  lessonTargetCourse = courseId;
+  document.getElementById('lTitle').value='';
+  document.getElementById('lContent').value='';
+  openModal('modal-lesson');
+}
+async function submitLessonForm(e){
+  e.preventDefault();
+  const c = DB.courses.find(c=>c.id===lessonTargetCourse);
+  c.lessons.push({id:uid('l'), title:document.getElementById('lTitle').value.trim(), content:document.getElementById('lContent').value.trim()});
+  await storSet('tm_courses', DB.courses);
+  closeModal('modal-lesson');
+  toast('Lesson added');
+  setDashTab('courses');
+  return false;
+}
+
+async function submitWorkshopForm(e){
+  e.preventDefault();
+  const u = currentUser();
+  const w = {
+    id: uid('w'),
+    title: document.getElementById('wTitle').value.trim(),
+    date: document.getElementById('wDate').value,
+    time: document.getElementById('wTime').value,
+    price: Number(document.getElementById('wPrice').value)||0,
+    creatorEmail: u.email, creatorName: u.name,
+    grad: ['thumb-grad-1','thumb-grad-2','thumb-grad-3','thumb-grad-4','thumb-grad-5'][Math.floor(Math.random()*5)],
+    icon: '🎥'
+  };
+  DB.workshops.push(w);
+  await storSet('tm_workshops', DB.workshops);
+  closeModal('modal-workshop');
+  toast('Workshop scheduled!');
+  setDashTab('workshops');
+  return false;
+}
+async function deleteWorkshop(id){
+  DB.workshops = DB.workshops.filter(w=>w.id!==id);
+  await storSet('tm_workshops', DB.workshops);
+  toast('Workshop deleted');
+  setDashTab('workshops');
+}
+
+init();
+</script>
+</body>
+</html>
